@@ -1,0 +1,2706 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Belajar Asyik Fiqih: Mengenal Zakat Perdagangan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Amiri:wght@700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --emerald-900: #064e3b;
+      --emerald-800: #065f46;
+      --emerald-700: #047857;
+      --emerald-600: #059669;
+      --emerald-100: #d1fae5;
+      --emerald-50: #ecfdf5;
+      --gold-600: #d97706;
+      --gold-500: #f59e0b;
+      --gold-400: #fbbf24;
+      --gold-100: #fef3c7;
+      --white: #ffffff;
+      --slate-800: #1e293b;
+      --slate-600: #475569;
+      --slate-200: #e2e8f0;
+      --danger: #dc2626;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --shadow-soft: 0 10px 25px -5px rgba(6, 78, 59, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(135deg, #ecfdf5 0%, #ffffff 50%, #fefce8 100%);
+      color: var(--slate-800);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* TOPBAR */
+    .topbar {
+      background: var(--emerald-900);
+      color: var(--white);
+      padding: 12px 0;
+      border-bottom: 4px solid var(--gold-500);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .topbar-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .brand-icon {
+      font-size: 1.9rem;
+      background: var(--gold-500);
+      padding: 4px 10px;
+      border-radius: 12px;
+    }
+
+    .brand-title {
+      display: block;
+      font-weight: 900;
+      font-size: 1.1rem;
+      color: var(--gold-400);
+    }
+
+    .brand-sub {
+      display: block;
+      font-size: 0.8rem;
+      opacity: 0.9;
+    }
+
+    .student-badge-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    /* QUICK NAV */
+    .quick-nav {
+      background: var(--white);
+      border-bottom: 1px solid var(--slate-200);
+      padding: 10px 0;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
+    }
+
+    .quick-nav-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .nav-pill {
+      border: 2px solid var(--emerald-100);
+      background: var(--emerald-50);
+      color: var(--emerald-900);
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+
+    .nav-pill:hover,
+    .nav-pill.active {
+      background: var(--emerald-700);
+      color: var(--white);
+      border-color: var(--emerald-700);
+    }
+
+    /* MAIN CONTENT */
+    .main-content {
+      flex: 1;
+      padding: 24px 16px 48px;
+    }
+
+    /* HERO CARD */
+    .hero-card {
+      background: linear-gradient(135deg, var(--emerald-900) 0%, var(--emerald-700) 100%);
+      color: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      position: relative;
+      overflow: hidden;
+      border: 3px solid var(--gold-500);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 24px;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .arabic-salam {
+      font-family: 'Amiri', serif;
+      font-size: 1.65rem;
+      color: var(--gold-400);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .school-chip {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .hero-text h1 {
+      font-size: 2rem;
+      line-height: 1.25;
+      font-weight: 900;
+      margin-bottom: 14px;
+    }
+
+    .gold-highlight {
+      color: var(--gold-400);
+    }
+
+    .hero-desc {
+      font-size: 1.05rem;
+      line-height: 1.6;
+      margin-bottom: 16px;
+      opacity: 0.95;
+    }
+
+    .teacher-box {
+      background: rgba(0, 0, 0, 0.22);
+      padding: 10px 16px;
+      border-radius: 12px;
+      display: inline-block;
+      margin-bottom: 20px;
+      border-left: 4px solid var(--gold-400);
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .shop-svg {
+      width: 100%;
+      max-width: 380px;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .coin-float {
+      animation: floatCoin 2.8s ease-in-out infinite;
+    }
+
+    @keyframes floatCoin {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    /* DEEP LEARNING STRIP */
+    .deep-learning-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin: 20px 0 28px;
+    }
+
+    .dl-item {
+      background: var(--white);
+      border: 2px solid var(--emerald-100);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+    }
+
+    .dl-item span {
+      font-size: 1.8rem;
+    }
+
+    .dl-item strong {
+      display: block;
+      color: var(--emerald-800);
+      font-size: 0.95rem;
+    }
+
+    .dl-item small {
+      color: var(--slate-600);
+      font-size: 0.82rem;
+    }
+
+    /* MENU GRID */
+    .section-header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .section-header h2 {
+      font-size: 1.6rem;
+      color: var(--emerald-900);
+      font-weight: 900;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .menu-card {
+      background: var(--white);
+      border: 2px solid var(--emerald-100);
+      border-radius: var(--radius-lg);
+      padding: 20px 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      box-shadow: var(--shadow-soft);
+      font-family: inherit;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--gold-500);
+      background: #fffbeb;
+    }
+
+    .menu-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.9rem;
+      margin: 0 auto 12px;
+    }
+
+    .bg-emerald { background: #d1fae5; }
+    .bg-gold { background: #fef3c7; }
+    .bg-teal { background: #ccfbf1; }
+    .bg-amber { background: #fde68a; }
+    .bg-green { background: #dcfce7; }
+    .bg-orange { background: #ffedd5; }
+
+    .menu-card h3 {
+      font-size: 1.05rem;
+      color: var(--emerald-900);
+      margin-bottom: 6px;
+      font-weight: 800;
+    }
+
+    .menu-card p {
+      font-size: 0.85rem;
+      color: var(--slate-600);
+    }
+
+    /* BUTTONS */
+    button {
+      font-family: inherit;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold-500), var(--gold-600));
+      color: var(--white);
+      border: none;
+      padding: 12px 22px;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 6px 15px rgba(217, 119, 6, 0.3);
+      transition: transform 0.15s;
+    }
+
+    .btn-primary:hover {
+      transform: scale(1.03);
+    }
+
+    .btn-lg {
+      font-size: 1.15rem;
+      padding: 15px 28px;
+    }
+
+    .btn-secondary {
+      background: var(--emerald-50);
+      color: var(--emerald-900);
+      border: 2px solid var(--emerald-600);
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-gold {
+      background: var(--gold-100);
+      color: #92400e;
+      border: 2px solid var(--gold-500);
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-danger {
+      background: #fee2e2;
+      color: var(--danger);
+      border: 2px solid var(--danger);
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-outline-light {
+      background: transparent;
+      color: var(--white);
+      border: 2px solid var(--white);
+      padding: 12px 20px;
+      border-radius: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-mini {
+      background: var(--gold-500);
+      color: var(--white);
+      border: none;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: 800;
+      cursor: pointer;
+      font-size: 0.8rem;
+    }
+
+    /* CARD BOX GENERAL */
+    .card-box {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      border: 2px solid var(--emerald-100);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .card-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 2px dashed var(--emerald-100);
+    }
+
+    .card-title-row h2 {
+      color: var(--emerald-900);
+      font-weight: 900;
+    }
+
+    .progress-pill {
+      background: var(--gold-100);
+      color: #92400e;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+
+    /* PETUNJUK & TUJUAN */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .step-card {
+      background: var(--emerald-50);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      border-left: 5px solid var(--emerald-600);
+    }
+
+    .step-num {
+      display: inline-flex;
+      width: 32px;
+      height: 32px;
+      align-items: center;
+      justify-content: center;
+      background: var(--emerald-700);
+      color: var(--white);
+      border-radius: 50%;
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+
+    .goal-banner {
+      background: linear-gradient(135deg, var(--emerald-800), var(--emerald-600));
+      color: var(--white);
+      padding: 20px;
+      border-radius: var(--radius-md);
+      margin-bottom: 18px;
+    }
+
+    .check-list {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+    }
+
+    .check-list li {
+      background: var(--emerald-50);
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-weight: 700;
+    }
+
+    /* MATERI PEMBELAJARAN */
+    .intro-note {
+      margin-bottom: 14px;
+      color: var(--slate-600);
+    }
+
+    .materi-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .materi-tab-btn {
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 2px solid var(--slate-200);
+      background: var(--white);
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+
+    .materi-tab-btn.read {
+      border-color: var(--emerald-600);
+      background: var(--emerald-50);
+    }
+
+    .materi-tab-btn.active {
+      background: var(--emerald-800);
+      color: var(--white);
+      border-color: var(--emerald-800);
+    }
+
+    .materi-viewer {
+      background: #f8fafc;
+      border: 2px solid var(--emerald-100);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      min-height: 240px;
+    }
+
+    .materi-viewer h3 {
+      color: var(--emerald-900);
+      font-size: 1.35rem;
+      margin-bottom: 12px;
+    }
+
+    .dalil-box {
+      background: var(--gold-100);
+      border-left: 5px solid var(--gold-600);
+      padding: 14px;
+      border-radius: 10px;
+      margin: 12px 0;
+    }
+
+    .arabic-quote {
+      font-family: 'Amiri', serif;
+      font-size: 1.5rem;
+      text-align: right;
+      color: var(--emerald-900);
+      margin-bottom: 6px;
+    }
+
+    .materi-nav-footer {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 18px;
+      gap: 10px;
+    }
+
+    /* VIDEO & INFOGRAFIS */
+    .video-frame {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: var(--radius-md);
+      border: 3px solid var(--gold-500);
+      margin-bottom: 20px;
+    }
+
+    .video-frame iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .infographic-flow {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    .flow-step {
+      flex: 1;
+      min-width: 180px;
+      background: var(--emerald-50);
+      border: 2px solid var(--emerald-600);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .flow-step span {
+      font-size: 1.6rem;
+      display: block;
+    }
+
+    .flow-arrow {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--gold-600);
+    }
+
+    /* KALKULATOR ZAKAT */
+    .nisab-alert {
+      background: var(--gold-100);
+      border: 2px solid var(--gold-500);
+      padding: 12px 16px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 800;
+      margin-bottom: 6px;
+      color: var(--emerald-900);
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 2px solid var(--slate-200);
+      border-radius: 12px;
+      font-size: 1rem;
+      font-family: inherit;
+      font-weight: 700;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: var(--emerald-600);
+    }
+
+    .calc-btn-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .calc-result-panel {
+      background: var(--emerald-50);
+      border: 2px solid var(--emerald-600);
+      border-radius: var(--radius-md);
+      padding: 20px;
+    }
+
+    .result-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid #cbd5e1;
+      gap: 10px;
+    }
+
+    .highlight-row {
+      background: var(--white);
+      padding: 12px;
+      border-radius: 10px;
+      margin: 8px 0;
+      font-size: 1.05rem;
+    }
+
+    .status-box {
+      padding: 12px;
+      border-radius: 12px;
+      font-weight: 800;
+      margin: 12px 0;
+      text-align: center;
+    }
+
+    .status-box.wajib {
+      background: #dcfce7;
+      color: #166534;
+      border: 2px solid #16a34a;
+    }
+
+    .status-box.tidak {
+      background: #fef3c7;
+      color: #92400e;
+      border: 2px solid #f59e0b;
+    }
+
+    .zakat-amount-box {
+      background: var(--emerald-900);
+      color: var(--white);
+      padding: 16px;
+      border-radius: 14px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .zakat-nominal {
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: var(--gold-400);
+      margin-top: 4px;
+    }
+
+    .formula-box {
+      background: var(--white);
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      color: var(--slate-600);
+    }
+
+    .challenge-card {
+      margin-top: 24px;
+      background: #fffbeb;
+      border: 2px dashed var(--gold-600);
+      border-radius: var(--radius-md);
+      padding: 20px;
+    }
+
+    .challenge-controls {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    .challenge-controls input {
+      flex: 1;
+      min-width: 220px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 2px solid var(--gold-500);
+      font-family: inherit;
+      font-weight: 700;
+    }
+
+    /* GAMES */
+    .game-selector {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .game-tab {
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 2px solid var(--emerald-100);
+      background: var(--emerald-50);
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .game-tab.active {
+      background: var(--emerald-800);
+      color: var(--white);
+    }
+
+    .mission-box, .game-box {
+      background: #f8fafc;
+      border: 2px solid var(--emerald-100);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      text-align: center;
+    }
+
+    .mission-badge {
+      background: var(--gold-500);
+      color: var(--white);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 900;
+    }
+
+    .mission-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+    .tebak-emoji {
+      font-size: 4rem;
+      margin: 10px 0;
+    }
+
+    .bs-card {
+      background: var(--white);
+      padding: 24px;
+      border-radius: 14px;
+      border: 2px solid var(--gold-400);
+      margin: 14px auto;
+      max-width: 650px;
+    }
+
+    .match-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    .match-col {
+      display: grid;
+      gap: 10px;
+    }
+
+    .match-item {
+      padding: 12px;
+      border-radius: 12px;
+      border: 2px solid var(--emerald-600);
+      background: var(--white);
+      font-weight: 800;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .match-item.selected {
+      background: var(--gold-100);
+      border-color: var(--gold-600);
+    }
+
+    .match-item.matched {
+      background: #dcfce7;
+      border-color: #16a34a;
+      opacity: 0.7;
+      cursor: default;
+    }
+
+    .feedback-msg {
+      margin-top: 14px;
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    /* KUIS */
+    .quiz-intro-box {
+      text-align: center;
+      padding: 24px;
+      background: var(--emerald-50);
+      border-radius: var(--radius-md);
+    }
+
+    .inline-form {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+    .inline-form input {
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 2px solid var(--emerald-600);
+      font-family: inherit;
+      font-weight: 700;
+      min-width: 220px;
+    }
+
+    .quiz-progress-bar {
+      height: 12px;
+      background: var(--slate-200);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .quiz-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--emerald-600), var(--gold-500));
+      transition: width 0.3s ease;
+    }
+
+    .question-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 16px;
+      color: var(--emerald-900);
+    }
+
+    .options-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .option-btn {
+      text-align: left;
+      padding: 14px 18px;
+      border-radius: 14px;
+      border: 2px solid var(--slate-200);
+      background: var(--white);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--emerald-600);
+      background: var(--emerald-50);
+    }
+
+    .option-btn.correct {
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #14532d;
+    }
+
+    .option-btn.wrong {
+      background: #fee2e2;
+      border-color: #dc2626;
+      color: #7f1d1d;
+    }
+
+    .explanation-box {
+      margin-top: 18px;
+      padding: 18px;
+      border-radius: 14px;
+      background: #fffbeb;
+      border: 2px solid var(--gold-500);
+    }
+
+    .explanation-box p {
+      margin: 8px 0 14px;
+    }
+
+    /* HASIL BELAJAR & LENCANA */
+    .report-card {
+      background: linear-gradient(135deg, var(--emerald-900), var(--emerald-800));
+      color: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      border: 3px solid var(--gold-500);
+      margin-bottom: 24px;
+    }
+
+    .report-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .report-school {
+      color: var(--gold-400);
+      font-weight: 800;
+      font-size: 0.85rem;
+    }
+
+    .score-circle {
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      background: var(--gold-500);
+      color: var(--emerald-900);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      border: 4px solid var(--white);
+    }
+
+    .score-circle span {
+      font-size: 1.9rem;
+      line-height: 1;
+    }
+
+    .report-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .stat-item {
+      background: rgba(255, 255, 255, 0.12);
+      padding: 12px;
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    .stat-item strong {
+      display: block;
+      font-size: 1.3rem;
+      margin-top: 4px;
+    }
+
+    .islamic-motivation {
+      background: rgba(0, 0, 0, 0.25);
+      padding: 14px;
+      border-radius: 12px;
+      border-left: 4px solid var(--gold-400);
+      font-style: italic;
+    }
+
+    .sync-status-bar {
+      margin-top: 12px;
+      font-size: 0.88rem;
+      color: var(--gold-400);
+    }
+
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin: 14px 0 28px;
+    }
+
+    .badge-card {
+      border: 2px solid var(--gold-500);
+      background: #fffbeb;
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+      transition: all 0.2s;
+    }
+
+    .badge-card.locked {
+      opacity: 0.45;
+      filter: grayscale(1);
+      border-color: var(--slate-200);
+      background: #f8fafc;
+    }
+
+    .badge-icon {
+      font-size: 2.3rem;
+      margin-bottom: 6px;
+    }
+
+    /* TABEL REKAP GURU */
+    .table-responsive {
+      overflow-x: auto;
+    }
+
+    .rekap-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    .rekap-table th, .rekap-table td {
+      border: 1px solid var(--slate-200);
+      padding: 10px 12px;
+      text-align: left;
+      font-size: 0.9rem;
+    }
+
+    .rekap-table th {
+      background: var(--emerald-800);
+      color: var(--white);
+    }
+
+    /* MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-box {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      max-width: 480px;
+      width: 100%;
+      border: 3px solid var(--gold-500);
+    }
+
+    .modal-box h3 {
+      color: var(--emerald-900);
+      margin-bottom: 8px;
+    }
+
+    .modal-box p {
+      color: var(--slate-600);
+      margin-bottom: 14px;
+      font-size: 0.92rem;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+      margin-top: 14px;
+    }
+
+    /* FOOTER */
+    .footer {
+      background: var(--emerald-900);
+      color: var(--white);
+      text-align: center;
+      padding: 18px 16px;
+      font-size: 0.88rem;
+      border-top: 4px solid var(--gold-500);
+    }
+
+    /* RESPONSIVE HP & TABLET */
+    @media (max-width: 900px) {
+      .hero-grid, .calc-grid {
+        grid-template-columns: 1fr;
+      }
+      .menu-grid, .badges-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .deep-learning-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .hero-text h1 {
+        font-size: 1.5rem;
+      }
+      .menu-grid, .steps-grid, .match-grid, .report-stats {
+        grid-template-columns: 1fr;
+      }
+      .flow-arrow {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER / NAVBAR -->
+  <header class="topbar" id="topbar">
+    <div class="container topbar-inner">
+      <div class="brand" onclick="navigateTo('home')">
+        <span class="brand-icon">🕌</span>
+        <div>
+          <span class="brand-title">Fiqih Kelas V</span>
+          <span class="brand-sub">SDIT Fajar Ilahi 3 Sei Beduk</span>
+        </div>
+      </div>
+
+      <div class="student-badge-bar" id="studentStatusBar">
+        <span id="activeStudentLabel">👤 Tamu Belajar</span>
+        <button class="btn-mini" onclick="openProfileModal()">Isi Nama</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- NAVIGASI MENU CEPAT (MUNCUL SAAT MASUK MENU) -->
+  <nav class="quick-nav hidden" id="quickNav">
+    <div class="container quick-nav-scroll">
+      <button class="nav-pill" data-target="home" onclick="navigateTo('home')">🏠 Beranda</button>
+      <button class="nav-pill" data-target="petunjuk" onclick="navigateTo('petunjuk')">📖 Petunjuk</button>
+      <button class="nav-pill" data-target="tujuan" onclick="navigateTo('tujuan')">🎯 Tujuan</button>
+      <button class="nav-pill" data-target="materi" onclick="navigateTo('materi')">📚 Materi</button>
+      <button class="nav-pill" data-target="video" onclick="navigateTo('video')">🎬 Video</button>
+      <button class="nav-pill" data-target="simulasi" onclick="navigateTo('simulasi')">🧮 Kalkulator Zakat</button>
+      <button class="nav-pill" data-target="game" onclick="navigateTo('game')">🎮 Game & Misi</button>
+      <button class="nav-pill" data-target="kuis" onclick="navigateTo('kuis')">📝 Kuis Evaluasi</button>
+      <button class="nav-pill" data-target="hasil" onclick="navigateTo('hasil')">🏆 Hasil & Lencana</button>
+    </div>
+  </nav>
+
+  <main class="container main-content">
+    <!-- 1. HALAMAN PEMBUKA -->
+    <section id="section-home" class="page-section active">
+      <div class="hero-card">
+        <div class="hero-pattern"></div>
+        <div class="hero-grid">
+          <div class="hero-text">
+            <span class="arabic-salam">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</span>
+            <div class="school-chip">🏫 SDIT Fajar Ilahi 3 Sei Beduk • Kelas V</div>
+            <h1>BELAJAR ASYIK FIQIH:<br><span class="gold-highlight">MENGENAL ZAKAT PERDAGANGAN</span></h1>
+            <p class="hero-desc">
+              Assalamu'alaikum, Sahabat Fiqih! Mari belajar menyucikan harta dan berbagi keberkahan melalui simulasi toko, permainan seru, dan tantangan berhitung zakat.
+            </p>
+            <div class="teacher-box">
+              <span>👨‍🏫 Guru Mata Pelajaran: <strong>Hairuddin, M.Pd., Gr.</strong></span>
+            </div>
+            <div class="hero-actions">
+              <button class="btn-primary btn-lg" onclick="startLearning()">
+                🚀 MULAI BELAJAR
+              </button>
+              <button class="btn-outline-light" onclick="openProfileModal()">
+                ✏️ Isi Identitas Siswa
+              </button>
+            </div>
+          </div>
+
+          <!-- ILUSTRASI SVG PEDAGANG MUSLIM & TOKO -->
+          <div class="hero-illustration">
+            <svg viewBox="0 0 420 340" class="shop-svg" aria-label="Ilustrasi Toko Pedagang Muslim dan Zakat">
+              <circle cx="210" cy="175" r="145" fill="#fef9c3" opacity="0.9"/>
+              <circle cx="210" cy="175" r="120" fill="#dcfce7"/>
+              <rect x="85" y="130" width="250" height="145" rx="14" fill="#ffffff" stroke="#065f46" stroke-width="4"/>
+              <path d="M70 135 L95 85 L325 85 L350 135 Z" fill="#047857" stroke="#065f46" stroke-width="4"/>
+              <rect x="85" y="122" width="250" height="16" rx="6" fill="#f59e0b"/>
+              <text x="210" y="112" text-anchor="middle" fill="#ffffff" font-weight="800" font-size="16" font-family="Nunito, sans-serif">TOKO BERKAH AMANAH</text>
+              <rect x="105" y="155" width="95" height="65" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="3"/>
+              <rect x="115" y="182" width="24" height="30" rx="4" fill="#f59e0b"/>
+              <rect x="144" y="175" width="22" height="37" rx="4" fill="#059669"/>
+              <circle cx="182" cy="198" r="12" fill="#ef4444"/>
+              <circle cx="265" cy="172" r="22" fill="#fde68a" stroke="#92400e" stroke-width="2.5"/>
+              <path d="M245 162 Q265 144 285 162 Z" fill="#ffffff" stroke="#065f46" stroke-width="2.5"/>
+              <circle cx="258" cy="171" r="2.5" fill="#1f2937"/>
+              <circle cx="272" cy="171" r="2.5" fill="#1f2937"/>
+              <path d="M258 180 Q265 187 272 180" fill="none" stroke="#92400e" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M235 235 Q235 198 265 198 Q295 198 295 235 Z" fill="#10b981" stroke="#065f46" stroke-width="3"/>
+              <g class="coin-float">
+                <circle cx="330" cy="70" r="32" fill="#fbbf24" stroke="#b45309" stroke-width="3.5"/>
+                <text x="330" y="67" text-anchor="middle" fill="#78350f" font-weight="900" font-size="13">ZAKAT</text>
+                <text x="330" y="83" text-anchor="middle" fill="#78350f" font-weight="900" font-size="14">2,5%</text>
+              </g>
+              <circle cx="92" cy="252" r="26" fill="#f59e0b" stroke="#92400e" stroke-width="3"/>
+              <text x="92" y="258" text-anchor="middle" fill="#ffffff" font-weight="900" font-size="15">Rp</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- PENDEKATAN DEEP LEARNING -->
+      <div class="deep-learning-strip">
+        <div class="dl-item">
+          <span>🧘‍♂️</span>
+          <div>
+            <strong>Mindful Learning</strong>
+            <small>Belajar dengan kesadaran niat ibadah</small>
+          </div>
+        </div>
+        <div class="dl-item">
+          <span>🏪</span>
+          <div>
+            <strong>Meaningful Learning</strong>
+            <small>Terhubung langsung dengan jual beli nyata</small>
+          </div>
+        </div>
+        <div class="dl-item">
+          <span>🎉</span>
+          <div>
+            <strong>Joyful Learning</strong>
+            <small>Seru lewat game, simulasi, & lencana</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. MENU UTAMA -->
+      <div class="section-header">
+        <h2>🧭 Menu Utama Pembelajaran</h2>
+        <p>Pilih menu di bawah ini untuk memulai petualangan belajarmu!</p>
+      </div>
+
+      <div class="menu-grid">
+        <button class="menu-card" onclick="navigateTo('petunjuk')">
+          <div class="menu-icon bg-emerald">📖</div>
+          <h3>Petunjuk Penggunaan</h3>
+          <p>Cara menggunakan aplikasi di HP & laptop</p>
+        </button>
+
+        <button class="menu-card" onclick="navigateTo('tujuan')">
+          <div class="menu-icon bg-gold">🎯</div>
+          <h3>Tujuan Pembelajaran</h3>
+          <p>Target pemahaman Fiqih kelas V</p>
+        </button>
+
+        <button class="menu-card" onclick="navigateTo('materi')">
+          <div class="menu-icon bg-teal">📚</div>
+          <h3>Materi Pembelajaran</h3>
+          <p>Pengertian, dalil, syarat, nisab, haul & hikmah</p>
+        </button>
+
+        <button class="menu-card" onclick="navigateTo('video')">
+          <div class="menu-icon bg-amber">🎬</div>
+          <h3>Video Pembelajaran</h3>
+          <p>Simak penjelasan visual & cerita pedagang</p>
+        </button>
+
+        <button class="menu-card" onclick="navigateTo('simulasi')">
+          <div class="menu-icon bg-green">🧮</div>
+          <h3>Simulasi Hitung Zakat</h3>
+          <p>Kalkulator interaktif & Tantangan Hitung</p>
+        </button>
+
+        <button class="menu-card" onclick="navigateTo('game')">
+          <div class="menu-icon bg-orange">🎮</div>
+          <h3>Permainan Edukatif</h3>
+          <p>3 Game Seru + Misi Pedagang Muslim</p>
+        </button>
+
+        <button class="menu-card" onclick="navigateTo('kuis')">
+          <div class="menu-icon bg-emerald">📝</div>
+          <h3>Kuis Evaluasi</h3>
+          <p>10 soal pilihan ganda + pembahasan otomatis</p>
+        </button>
+
+        <button class="menu-card" onclick="navigateTo('hasil')">
+          <div class="menu-icon bg-gold">🏆</div>
+          <h3>Hasil Belajar & Lencana</h3>
+          <p>Nilai akhir, lencana & rekap Google Sheets</p>
+        </button>
+      </div>
+    </section>
+
+    <!-- MENU 1: PETUNJUK PENGGUNAAN -->
+    <section id="section-petunjuk" class="page-section hidden">
+      <div class="card-box">
+        <div class="card-title-row">
+          <h2>📖 Petunjuk Penggunaan Media</h2>
+          <button class="btn-secondary" onclick="navigateTo('home')">⬅ Kembali</button>
+        </div>
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-num">1</span>
+            <h4>Isi Nama & Kelas</h4>
+            <p>Klik tombol <strong>Isi Nama</strong> di pojok kanan atas agar nilai kuis dan lencanamu tercatat otomatis.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">2</span>
+            <h4>Pelajari Materi & Video</h4>
+            <p>Baca semua kartu materi Zakat Perdagangan dengan saksama hingga mencapai progres 100%.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">3</span>
+            <h4>Coba Kalkulator & Game</h4>
+            <p>Latih pemahamanmu lewat simulasi menghitung zakat, Misi Pedagang Muslim, dan 3 permainan edukatif.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">4</span>
+            <h4>Kerjakan Kuis Evaluasi</h4>
+            <p>Jawab 10 soal pilihan ganda dengan teliti. Nilai otomatis tersimpan ke Google Sheets Bapak/Ibu Guru!</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MENU 2: TUJUAN PEMBELAJARAN -->
+    <section id="section-tujuan" class="page-section hidden">
+      <div class="card-box">
+        <div class="card-title-row">
+          <h2>🎯 Tujuan Pembelajaran</h2>
+          <button class="btn-secondary" onclick="navigateTo('home')">⬅ Kembali</button>
+        </div>
+        <div class="goal-banner">
+          <h3>Capaian Utama</h3>
+          <p>Peserta didik kelas V SDIT Fajar Ilahi 3 Sei Beduk mampu <strong>memahami pengertian, ketentuan syariat, cara menghitung, dan hikmah zakat perdagangan</strong> dalam kehidupan sehari-hari.</p>
+        </div>
+        <ul class="check-list">
+          <li>✅ Menjelaskan pengertian dan hukum zakat perdagangan menurut syariat Islam.</li>
+          <li>✅ Menyebutkan syarat wajib, ketentuan nisab (setara 85 gram emas), dan haul (1 tahun hijriah).</li>
+          <li>✅ Membedakan barang dagangan yang wajib dizakati dan harta inventaris toko yang tidak dizakati.</li>
+          <li>✅ Menghitung besaran zakat perdagangan sebesar <strong>2,5%</strong> dari harta bersih perdagangan.</li>
+          <li>✅ Menumbuhkan sikap jujur, amanah, dan peduli terhadap sesama melalui ibadah zakat.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- MENU 3: MATERI PEMBELAJARAN INTERAKTIF -->
+    <section id="section-materi" class="page-section hidden">
+      <div class="card-box">
+        <div class="card-title-row">
+          <h2>📚 Materi Zakat Perdagangan</h2>
+          <div class="progress-pill">Progres Baca: <span id="materiProgressText">0/9</span></div>
+        </div>
+
+        <p class="intro-note">Klik setiap kartu topik di bawah ini untuk membaca penjelasan lengkap dan mengumpulkan poin pemahaman!</p>
+
+        <div class="materi-tabs" id="materiTabs"></div>
+        <div class="materi-viewer" id="materiViewer"></div>
+
+        <div class="materi-nav-footer">
+          <button class="btn-secondary" id="btnPrevMateri" onclick="changeMateri(-1)">⬅ Topik Sebelumnya</button>
+          <button class="btn-primary" id="btnNextMateri" onclick="changeMateri(1)">Topik Berikutnya ➡</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MENU 4: VIDEO PEMBELAJARAN & ANIMASI INTERAKTIF -->
+    <section id="section-video" class="page-section hidden">
+      <div class="card-box">
+        <div class="card-title-row">
+          <h2>🎬 Video & Ilustrasi Visual Zakat Perdagangan</h2>
+          <button class="btn-secondary" onclick="navigateTo('home')">⬅ Kembali</button>
+        </div>
+
+        <div class="video-container">
+          <div class="video-frame">
+            <iframe
+              src="https://www.youtube.com/embed/videoseries?list=PL568547ACA9211CCA"
+              title="Video Pembelajaran Zakat Perdagangan"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="video-notes">
+            <h3>💡 Ringkasan Alur Zakat Perdagangan (Infografis Langkah)</h3>
+            <div class="infographic-flow">
+              <div class="flow-step">
+                <span>1️⃣</span>
+                <strong>Niat Berdagang</strong>
+                <p>Membeli barang untuk dijual kembali mencari laba.</p>
+              </div>
+              <div class="flow-arrow">➡</div>
+              <div class="flow-step">
+                <span>2️⃣</span>
+                <strong>Berjalan 1 Tahun (Haul)</strong>
+                <p>Usaha berjalan genap 1 tahun Hijriah (354 hari).</p>
+              </div>
+              <div class="flow-arrow">➡</div>
+              <div class="flow-step">
+                <span>3️⃣</span>
+                <strong>Hitung Harta Bersih</strong>
+                <p>(Modal Barang + Uang Tunai + Piutang) - Utang Jatuh Tempo.</p>
+              </div>
+              <div class="flow-arrow">➡</div>
+              <div class="flow-step">
+                <span>4️⃣</span>
+                <strong>Capai Nisab 85g Emas?</strong>
+                <p>Jika ≥ Nisab, keluarkan zakat <strong>2,5%</strong> kepada mustahik.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MENU 5: SIMULASI MENGHITUNG ZAKAT + TANTANGAN HITUNG -->
+    <section id="section-simulasi" class="page-section hidden">
+      <div class="card-box">
+        <div class="card-title-row">
+          <h2>🧮 Simulasi Kalkulator Zakat Perdagangan</h2>
+          <button class="btn-secondary" onclick="isiContohKalkulator()">✨ Isi Contoh Soal Toko</button>
+        </div>
+
+        <div class="nisab-alert">
+          <strong>📌 Ketentuan Nisab:</strong> Setara dengan <strong>85 gram emas murni</strong>.
+          <br><small>Catatan: Nilai rupiah nisab mengikuti harga emas yang berlaku saat perhitungan zakat dilakukan.</small>
+        </div>
+
+        <div class="calc-grid">
+          <div class="calc-inputs">
+            <div class="form-group">
+              <label for="hargaEmas">Harga 1 Gram Emas Hari Ini (Rp)</label>
+              <input type="number" id="hargaEmas" value="1500000" min="0" oninput="hitungZakat()" />
+              <small class="hint">Nisab 85 gram emas = <strong id="nilaiNisabPreview">Rp 127.500.000</strong></small>
+            </div>
+
+            <div class="form-group">
+              <label for="nilaiBarang">1. Nilai Barang Dagangan yang Tersedia (Rp)</label>
+              <input type="number" id="nilaiBarang" placeholder="Contoh: 100000000" min="0" oninput="hitungZakat()" />
+            </div>
+
+            <div class="form-group">
+              <label for="uangTunai">2. Uang Tunai / Kas Hasil Usaha (Rp)</label>
+              <input type="number" id="uangTunai" placeholder="Contoh: 40000000" min="0" oninput="hitungZakat()" />
+            </div>
+
+            <div class="form-group">
+              <label for="piutang">3. Piutang Dagang yang Dapat Ditagih (Rp)</label>
+              <input type="number" id="piutang" placeholder="Contoh: 15000000" min="0" oninput="hitungZakat()" />
+            </div>
+
+            <div class="form-group">
+              <label for="utang">4. Utang Jangka Pendek yang Jatuh Tempo (Rp) <em>(Pengurang)</em></label>
+              <input type="number" id="utang" placeholder="Contoh: 15000000" min="0" oninput="hitungZakat()" />
+            </div>
+
+            <div class="calc-btn-row">
+              <button class="btn-primary" onclick="hitungZakat()">🔢 Hitung Zakat Sekarang</button>
+              <button class="btn-secondary" onclick="resetKalkulator()">🔄 Reset</button>
+            </div>
+          </div>
+
+          <div class="calc-result-panel" id="calcResultPanel">
+            <h3>📊 Hasil Perhitungan & Penjelasan</h3>
+            <div class="result-row">
+              <span>Total Aset Dagang (Barang + Tunai + Piutang):</span>
+              <strong id="resTotalAset">Rp 0</strong>
+            </div>
+            <div class="result-row">
+              <span>Dikurangi Utang Jatuh Tempo:</span>
+              <strong id="resUtang">- Rp 0</strong>
+            </div>
+            <div class="result-row highlight-row">
+              <span>Harta Bersih Perdagangan:</span>
+              <strong id="resHartaBersih">Rp 0</strong>
+            </div>
+            <div class="result-row">
+              <span>Batas Nisab (85 gram emas):</span>
+              <strong id="resNisab">Rp 127.500.000</strong>
+            </div>
+
+            <div id="statusWajibBox" class="status-box neutral">
+              Masukkan angka harta perdagangan di sebelah kiri untuk melihat status wajib zakat.
+            </div>
+
+            <div class="zakat-amount-box">
+              <span>Besaran Zakat Perdagangan (2,5%):</span>
+              <div class="zakat-nominal" id="resZakatNominal">Rp 0</div>
+            </div>
+
+            <div class="formula-box" id="penjelasanHitung">
+              <strong>Rumus Fiqih:</strong><br>
+              Harta Bersih = (Barang Dagangan + Uang Tunai + Piutang) − Utang Jatuh Tempo<br>
+              Zakat = 2,5% × Harta Bersih (jika ≥ Nisab & mencapai Haul 1 tahun).
+            </div>
+          </div>
+        </div>
+
+        <div class="challenge-card">
+          <h3>⚡ Tantangan Hitung Zakat Cepat!</h3>
+          <p id="tantanganSoalText">Klik tombol di bawah untuk mendapatkan studi kasus pedagang dan uji kecepatan berhitungmu!</p>
+          <div class="challenge-controls">
+            <input type="number" id="jawabanTantangan" placeholder="Ketik nominal zakat (angka saja, misal: 3500000)" />
+            <button class="btn-gold" onclick="cekTantanganHitung()">Cek Jawaban</button>
+            <button class="btn-secondary" onclick="buatTantanganHitung()">Soal Baru 🔄</button>
+          </div>
+          <div id="feedbackTantangan" class="feedback-msg"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MENU 6: PERMAINAN EDUKATIF -->
+    <section id="section-game" class="page-section hidden">
+      <div class="card-box">
+        <div class="card-title-row">
+          <h2>🎮 Permainan Edukatif & Misi Pedagang</h2>
+          <div class="progress-pill">Skor Game: <strong id="totalGameScore">0</strong> Poin</div>
+        </div>
+
+        <div class="game-selector">
+          <button class="game-tab active" onclick="switchGame('misi', this)">🕵️ Misi Pedagang Muslim</button>
+          <button class="game-tab" onclick="switchGame('tebak', this)">🛍️ Game 1: Tebak Barang Dagangan</button>
+          <button class="game-tab" onclick="switchGame('benarsalah', this)">⚖️ Game 2: Benar atau Salah</button>
+          <button class="game-tab" onclick="switchGame('cocok', this)">🧩 Game 3: Cocokkan Pasangan</button>
+        </div>
+
+        <div id="game-misi" class="game-panel active">
+          <div class="mission-box">
+            <span class="mission-badge">MISI STUDI KASUS</span>
+            <h3 id="misiTitle">Kasus 1: Toko Sembako Pak Ahmad</h3>
+            <p id="misiStory">Pak Ahmad memiliki toko kelontong selama 1 tahun penuh. Nilai barang dagangan dan uang kas bersihnya adalah Rp 140.000.000. Harga emas saat ini Rp 1.500.000/gram (Nisab = Rp 127.500.000). Apakah Pak Ahmad sudah wajib mengeluarkan zakat perdagangan?</p>
+            <div class="mission-actions">
+              <button class="btn-primary" onclick="jawabMisi(true)">✅ Ya, Wajib Zakat</button>
+              <button class="btn-danger" onclick="jawabMisi(false)">❌ Belum Wajib Zakat</button>
+              <button class="btn-secondary" onclick="nextMisi()">Kasus Berikutnya ➡</button>
+            </div>
+            <div id="misiFeedback" class="feedback-msg"></div>
+          </div>
+        </div>
+
+        <div id="game-tebak" class="game-panel hidden">
+          <div class="game-box">
+            <p class="game-instruction">Tentukan apakah benda berikut termasuk <strong>Barang Dagangan (Wajib Dihitung Zakat)</strong> atau <strong>Inventaris/Alat Toko (Tidak Dihitung Zakat)</strong>!</p>
+            <div class="tebak-card">
+              <div class="tebak-emoji" id="tebakEmoji">👕</div>
+              <h3 id="tebakNama">Baju Koko Stok Jualan di Toko</h3>
+              <p id="tebakKet">Dibeli pemilik toko untuk dijual kembali kepada pembeli.</p>
+            </div>
+            <div class="mission-actions">
+              <button class="btn-primary" onclick="jawabTebak(true)">🛒 Barang Dagangan</button>
+              <button class="btn-gold" onclick="jawabTebak(false)">🪑 Alat / Inventaris Toko</button>
+            </div>
+            <div id="tebakFeedback" class="feedback-msg"></div>
+          </div>
+        </div>
+
+        <div id="game-benarsalah" class="game-panel hidden">
+          <div class="game-box">
+            <p class="game-instruction">Baca pernyataan Fiqih berikut, lalu pilih <strong>BENAR</strong> atau <strong>SALAH</strong>!</p>
+            <div class="bs-card">
+              <h3 id="bsStatement">Nisab zakat perdagangan setara dengan 85 gram emas murni.</h3>
+            </div>
+            <div class="mission-actions">
+              <button class="btn-primary" onclick="jawabBS(true)">👍 BENAR</button>
+              <button class="btn-danger" onclick="jawabBS(false)">👎 SALAH</button>
+            </div>
+            <div id="bsFeedback" class="feedback-msg"></div>
+          </div>
+        </div>
+
+        <div id="game-cocok" class="game-panel hidden">
+          <div class="game-box">
+            <p class="game-instruction">Klik satu <strong>Istilah Fiqih</strong> di kolom kiri, lalu klik <strong>Pengertian yang Tepat</strong> di kolom kanan!</p>
+            <div class="match-grid">
+              <div class="match-col" id="matchLeft"></div>
+              <div class="match-col" id="matchRight"></div>
+            </div>
+            <div class="mission-actions" style="margin-top: 14px;">
+              <button class="btn-secondary" onclick="initMatchGame()">🔄 Acak Ulang Kartu</button>
+            </div>
+            <div id="matchFeedback" class="feedback-msg"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MENU 7: KUIS EVALUASI -->
+    <section id="section-kuis" class="page-section hidden">
+      <div class="card-box">
+        <div class="card-title-row">
+          <h2>📝 Kuis Evaluasi Zakat Perdagangan</h2>
+          <span class="progress-pill" id="quizCounterBadge">Soal 1 dari 10</span>
+        </div>
+
+        <div id="quizStartBox" class="quiz-intro-box">
+          <h3>Siap Menguji Pemahamanmu?</h3>
+          <p>Kuis terdiri dari <strong>10 soal pilihan ganda</strong>. Jawab satu per satu dengan jujur dan teliti. Pembahasan akan muncul setelah kamu memilih jawaban.</p>
+          <div class="inline-form">
+            <input type="text" id="quizStudentName" placeholder="Nama Lengkap Peserta Didik" />
+            <input type="text" id="quizStudentClass" value="V (Lima)" placeholder="Kelas" />
+            <button class="btn-primary" onclick="beginQuiz()">Mulai Kuis Sekarang 🚀</button>
+          </div>
+        </div>
+
+        <div id="quizPlayBox" class="hidden">
+          <div class="quiz-progress-bar">
+            <div class="quiz-progress-fill" id="quizProgressFill" style="width: 10%;"></div>
+          </div>
+
+          <div class="question-card">
+            <h3 id="questionText">Pertanyaan akan muncul di sini...</h3>
+            <div class="options-list" id="optionsList"></div>
+          </div>
+
+          <div id="explanationBox" class="explanation-box hidden">
+            <strong id="answerStatusTitle">Jawaban Benar!</strong>
+            <p id="explanationText"></p>
+            <button class="btn-primary" id="btnNextQuestion" onclick="nextQuestion()">Soal Berikutnya ➡</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MENU 8: HASIL BELAJAR, LENCANA & REKAP GOOGLE SHEETS -->
+    <section id="section-hasil" class="page-section hidden">
+      <div class="card-box">
+        <div class="card-title-row">
+          <h2>🏆 Hasil Belajar & Lencana Sahabat Zakat</h2>
+          <button class="btn-secondary" onclick="navigateTo('home')">⬅ Beranda</button>
+        </div>
+
+        <div class="report-card">
+          <div class="report-header">
+            <div>
+              <span class="report-school">SDIT FAJAR ILAHI 3 SEI BEDUK</span>
+              <h3 id="resStudentName">Peserta Didik</h3>
+              <p>Kelas: <strong id="resStudentClass">V</strong> • Mapel: <strong>Fiqih</strong></p>
+            </div>
+            <div class="score-circle">
+              <span id="resFinalScore">0</span>
+              <small>NILAI</small>
+            </div>
+          </div>
+
+          <div class="report-stats">
+            <div class="stat-item green">
+              <span>Jawaban Benar</span>
+              <strong id="resCorrectCount">0</strong>
+            </div>
+            <div class="stat-item red">
+              <span>Jawaban Salah</span>
+              <strong id="resWrongCount">0</strong>
+            </div>
+            <div class="stat-item gold">
+              <span>Predikat</span>
+              <strong id="resPredicate">Belum Kuis</strong>
+            </div>
+          </div>
+
+          <div class="islamic-motivation" id="resMotivation">
+            "Perumpamaan orang yang menginfakkan hartanya di jalan Allah seperti sebutir biji yang menumbuhkan tujuh tangkai..." (QS. Al-Baqarah: 261). Ayo selesaikan kuis untuk meraih Lencana Sahabat Zakat!
+          </div>
+
+          <div class="sync-status-bar" id="syncStatusBar">
+            ☁️ Status Google Workspace: <span id="syncStatusText">Siap mengirim nilai setelah kuis selesai.</span>
+          </div>
+        </div>
+
+        <div class="badges-section">
+          <h3>🎖️ Koleksi Lencana Sahabat Zakat</h3>
+          <div class="badges-grid">
+            <div class="badge-card locked" id="badge-pembaca">
+              <div class="badge-icon">📖</div>
+              <strong>Penjelajah Ilmu</strong>
+              <small>Membaca seluruh 9 topik materi</small>
+            </div>
+            <div class="badge-card locked" id="badge-penghitung">
+              <div class="badge-icon">🧮</div>
+              <strong>Akuntan Syariah Cilik</strong>
+              <small>Berhasil menyelesaikan Tantangan Hitung Zakat</small>
+            </div>
+            <div class="badge-card locked" id="badge-gamer">
+              <div class="badge-icon">🕵️</div>
+              <strong>Detektif Pedagang Amanah</strong>
+              <small>Meraih minimal 50 poin di permainan edukatif</small>
+            </div>
+            <div class="badge-card locked" id="badge-juara">
+              <div class="badge-icon">👑</div>
+              <strong>Sahabat Zakat Teladan</strong>
+              <small>Meraih nilai kuis ≥ 80</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="teacher-panel">
+          <div class="card-title-row">
+            <h3>📋 Rekap Hasil Belajar Siswa (Panel Guru)</h3>
+            <div class="teacher-actions">
+              <button class="btn-gold" onclick="exportToExcelCSV()">📥 Unduh Data Excel (.csv)</button>
+              <button class="btn-secondary" onclick="openAppsScriptModal()">⚙️ Pengaturan Google Sheets & Docs</button>
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="rekap-table">
+              <thead>
+                <tr>
+                  <th>No</th>
+                  <th>Tanggal</th>
+                  <th>Nama Peserta Didik</th>
+                  <th>Kelas</th>
+                  <th>Benar</th>
+                  <th>Salah</th>
+                  <th>Nilai</th>
+                  <th>Predikat</th>
+                </tr>
+              </thead>
+              <tbody id="rekapTableBody">
+                <tr>
+                  <td colspan="8" style="text-align:center;">Belum ada data nilai tersimpan.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <p>Media Pembelajaran Interaktif Fiqih Kelas V • <strong>SDIT Fajar Ilahi 3 Sei Beduk</strong></p>
+      <p>Disusun oleh: <strong>Hairuddin, M.Pd., Gr.</strong> • Semoga menjadi ilmu yang bermanfaat dan berkah. Aamiin.</p>
+    </div>
+  </footer>
+
+  <!-- MODAL IDENTITAS SISWA -->
+  <div class="modal-backdrop hidden" id="profileModal">
+    <div class="modal-box">
+      <h3>👤 Identitas Peserta Didik</h3>
+      <p>Masukkan nama dan kelasmu sebelum belajar agar progres & nilai tersimpan.</p>
+      <div class="form-group">
+        <label>Nama Lengkap Siswa</label>
+        <input type="text" id="modalNameInput" placeholder="Contoh: Muhammad Fatih" />
+      </div>
+      <div class="form-group">
+        <label>Kelas</label>
+        <input type="text" id="modalClassInput" value="V (Lima)" />
+      </div>
+      <div class="modal-actions">
+        <button class="btn-primary" onclick="saveProfile()">Simpan Identitas</button>
+        <button class="btn-secondary" onclick="closeProfileModal()">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL PENGATURAN GOOGLE APPS SCRIPT -->
+  <div class="modal-backdrop hidden" id="appsScriptModal">
+    <div class="modal-box">
+      <h3>⚙️ Integrasi Google Sheets & Google Docs</h3>
+      <p>Tempelkan <strong>URL Web App Google Apps Script</strong> Anda di bawah ini agar hasil kuis siswa otomatis masuk ke Google Spreadsheet dan menghasilkan laporan Google Docs.</p>
+      <div class="form-group">
+        <label>URL Web App Google Apps Script</label>
+        <input type="url" id="gasUrlInput" placeholder="https://script.google.com/macros/s/XXXXX/exec" />
+      </div>
+      <div class="modal-actions">
+        <button class="btn-primary" onclick="saveGasUrl()">Simpan URL</button>
+        <button class="btn-secondary" onclick="closeAppsScriptModal()">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       MEDIA PEMBELAJARAN INTERAKTIF FIQIH KELAS V - ZAKAT PERDAGANGAN
+       SDIT Fajar Ilahi 3 Sei Beduk | Guru: Hairuddin, M.Pd., Gr.
+       ========================================================================== */
+
+    let GAS_WEB_APP_URL = localStorage.getItem('fiqih_gas_url') || '';
+
+    const appState = {
+      studentName: localStorage.getItem('fiqih_student_name') || '',
+      studentClass: localStorage.getItem('fiqih_student_class') || 'V (Lima)',
+      readMateri: JSON.parse(localStorage.getItem('fiqih_read_materi') || '[]'),
+      currentMateriIdx: 0,
+      gameScore: parseInt(localStorage.getItem('fiqih_game_score') || '0', 10),
+      tantanganSolved: localStorage.getItem('fiqih_tantangan_solved') === 'true',
+      lastQuizResult: JSON.parse(localStorage.getItem('fiqih_last_quiz') || 'null'),
+      rekapList: JSON.parse(localStorage.getItem('fiqih_rekap_list') || '[]')
+    };
+
+    function playSound(type) {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        if (type === 'correct') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, ctx.currentTime);
+          osc.frequency.setValueAtTime(659.25, ctx.currentTime + 0.12);
+          osc.frequency.setValueAtTime(783.99, ctx.currentTime + 0.24);
+          gain.gain.setValueAtTime(0.25, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.45);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.45);
+        } else {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(220, ctx.currentTime);
+          osc.frequency.setValueAtTime(175, ctx.currentTime + 0.18);
+          gain.gain.setValueAtTime(0.2, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.4);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.4);
+        }
+      } catch (e) {
+        // Abaikan jika browser memblokir audio otomatis
+      }
+    }
+
+    function navigateTo(sectionId) {
+      document.querySelectorAll('.page-section').forEach(sec => sec.classList.add('hidden'));
+      const target = document.getElementById(`section-${sectionId}`);
+      if (target) target.classList.remove('hidden');
+
+      const quickNav = document.getElementById('quickNav');
+      if (sectionId === 'home') {
+        quickNav.classList.add('hidden');
+      } else {
+        quickNav.classList.remove('hidden');
+      }
+
+      document.querySelectorAll('.nav-pill').forEach(pill => {
+        pill.classList.toggle('active', pill.dataset.target === sectionId);
+      });
+
+      if (sectionId === 'materi') renderMateri();
+      if (sectionId === 'hasil') renderHasilBelajar();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function startLearning() {
+      if (!appState.studentName) {
+        openProfileModal();
+      } else {
+        navigateTo('materi');
+      }
+    }
+
+    function openProfileModal() {
+      document.getElementById('modalNameInput').value = appState.studentName;
+      document.getElementById('modalClassInput').value = appState.studentClass || 'V (Lima)';
+      document.getElementById('profileModal').classList.remove('hidden');
+    }
+
+    function closeProfileModal() {
+      document.getElementById('profileModal').classList.add('hidden');
+    }
+
+    function saveProfile() {
+      const name = document.getElementById('modalNameInput').value.trim();
+      const cls = document.getElementById('modalClassInput').value.trim() || 'V (Lima)';
+      if (!name) {
+        alert('Silakan ketik nama lengkapmu terlebih dahulu ya!');
+        return;
+      }
+      appState.studentName = name;
+      appState.studentClass = cls;
+      localStorage.setItem('fiqih_student_name', name);
+      localStorage.setItem('fiqih_student_class', cls);
+      updateStudentUI();
+      closeProfileModal();
+    }
+
+    function updateStudentUI() {
+      const label = appState.studentName
+        ? `👤 ${appState.studentName} (${appState.studentClass})`
+        : '👤 Tamu Belajar';
+      document.getElementById('activeStudentLabel').textContent = label;
+      const qName = document.getElementById('quizStudentName');
+      const qClass = document.getElementById('quizStudentClass');
+      if (qName && appState.studentName) qName.value = appState.studentName;
+      if (qClass && appState.studentClass) qClass.value = appState.studentClass;
+      document.getElementById('totalGameScore').textContent = appState.gameScore;
+    }
+
+    const materiList = [
+      {
+        title: '1. Pengertian Zakat Perdagangan',
+        icon: '🏪',
+        content: `
+          <p><strong>Zakat Perdagangan (Zakat Tijarah)</strong> adalah zakat yang wajib dikeluarkan dari harta yang diperjualbelikan dengan tujuan mencari keuntungan (laba).</p>
+          <div class="dalil-box">
+            <strong>Contoh Sehari-hari:</strong><br>
+            Bu Fatimah membuka toko pakaian muslim di Batam. Seluruh stok baju yang siap dijual, uang hasil penjualan di laci kasir, serta piutang pembeli merupakan harta perdagangan yang wajib dihitung zakatnya apabila telah memenuhi syarat.
+          </div>
+        `
+      },
+      {
+        title: '2. Dalil Zakat Perdagangan',
+        icon: '📖',
+        content: `
+          <p>Allah Swt. memerintahkan umat Islam untuk menzakati sebagian hasil usaha yang baik dan halal:</p>
+          <div class="dalil-box">
+            <p class="arabic-quote">يَا أَيُّهَا الَّذِينَ آمَنُوا أَنْفِقُوا مِنْ طَيِّبَاتِ مَا كَسَبْتُمْ</p>
+            <p><em>"Wahai orang-orang yang beriman! Infakkanlah (zakatkanlah) sebagian dari hasil usahamu yang baik-baik..."</em> (QS. Al-Baqarah: 267)</p>
+          </div>
+          <p>Sahabat Samurah bin Jundub r.a. juga meriwayatkan bahwa Rasulullah saw. memerintahkan kaum muslimin mengeluarkan zakat dari barang yang disiapkan untuk diperjualbelikan.</p>
+        `
+      },
+      {
+        title: '3. Hukum Zakat Perdagangan',
+        icon: '⚖️',
+        content: `
+          <p>Hukum mengeluarkan zakat perdagangan adalah <strong>WAJIB (Fardhu 'Ain)</strong> bagi setiap pedagang muslim yang hartanya telah mencapai syarat nisab dan haul.</p>
+          <p>Menunaikan zakat perdagangan termasuk rukun Islam yang ketiga dan menjadi bukti ketaatan seorang pengusaha muslim kepada Allah Swt.</p>
+        `
+      },
+      {
+        title: '4. Syarat Wajib Zakat Perdagangan',
+        icon: '✅',
+        content: `
+          <p>Seorang pedagang wajib mengeluarkan zakat perdagangan apabila memenuhi <strong>5 syarat</strong> berikut:</p>
+          <ul class="check-list">
+            <li>1️⃣ Beragama Islam.</li>
+            <li>2️⃣ Harta milik penuh (bukan barang titipan orang lain).</li>
+            <li>3️⃣ Diniatkan untuk diperdagangkan (dijual kembali).</li>
+            <li>4️⃣ Mencapai <strong>Nisab</strong> (batas minimal harta wajib zakat).</li>
+            <li>5️⃣ Mencapai <strong>Haul</strong> (usaha berjalan selama 1 tahun Hijriah).</li>
+          </ul>
+        `
+      },
+      {
+        title: '5. Ketentuan Nisab (85 Gram Emas)',
+        icon: '🪙',
+        content: `
+          <p><strong>Nisab</strong> adalah batas minimal jumlah harta sehingga wajib dikeluarkan zakatnya.</p>
+          <div class="dalil-box">
+            <strong>Besar Nisab Zakat Perdagangan:</strong><br>
+            Setara dengan nilai <strong>85 gram emas murni</strong>.<br>
+            <em>Catatan penting:</em> Nilai rupiah nisab mengikuti harga emas yang berlaku pada saat perhitungan zakat dilakukan. Jika harga emas Rp 1.500.000/gram, maka nisabnya adalah 85 × Rp 1.500.000 = <strong>Rp 127.500.000</strong>.
+          </div>
+        `
+      },
+      {
+        title: '6. Ketentuan Haul (1 Tahun)',
+        icon: '📅',
+        content: `
+          <p><strong>Haul</strong> artinya masa kepemilikan harta perdagangan telah genap berjalan selama <strong>1 tahun Qamariyah / Hijriah (354 hari)</strong>.</p>
+          <p>Jika usaha baru berjalan 6 bulan, meskipun untungnya sudah besar, maka belum wajib zakat perdagangan karena belum mencapai haul 1 tahun.</p>
+        `
+      },
+      {
+        title: '7. Besaran Zakat (2,5%)',
+        icon: '🧮',
+        content: `
+          <p>Kadar atau besaran zakat perdagangan yang wajib dikeluarkan adalah <strong>2,5% (seperempat puluh)</strong> dari harta bersih perdagangan.</p>
+          <div class="dalil-box">
+            <strong>Rumus Praktis:</strong><br>
+            Harta Bersih = (Nilai Barang Dagangan + Uang Tunai + Piutang Lancar) − Utang Jatuh Tempo<br>
+            <strong>Zakat = 2,5% × Harta Bersih</strong>
+          </div>
+        `
+      },
+      {
+        title: '8. Contoh Barang Perdagangan',
+        icon: '🛒',
+        content: `
+          <p>Tidak semua benda di dalam toko dihitung sebagai zakat perdagangan. Perhatikan perbedaannya:</p>
+          <ul class="check-list">
+            <li>✅ <strong>Dihitung Zakat (Barang Dagangan):</strong> Sembako di warung, baju di butik, buku di toko alat tulis, buah-buahan yang dijual, HP di konter.</li>
+            <li>❌ <strong>Tidak Dihitung Zakat (Inventaris Toko):</strong> Rak etalase, meja kasir, timbangan, kipas angin toko, dan kendaraan operasional yang tidak dijual.</li>
+          </ul>
+        `
+      },
+      {
+        title: '9. Hikmah & Manfaat Zakat Perdagangan',
+        icon: '🌟',
+        content: `
+          <p>Menunaikan zakat perdagangan membawa banyak keberkahan bagi pedagang maupun masyarakat:</p>
+          <ul class="check-list">
+            <li>🌿 Membersihkan harta dari sifat kikir dan kekeliruan saat bertransaksi.</li>
+            <li>📈 Mengundang keberkahan dan kelancaran usaha dari Allah Swt.</li>
+            <li>🤝 Membantu fakir miskin dan mustahik agar dapat memenuhi kebutuhan hidup.</li>
+            <li>💖 Menumbuhkan rasa empati, syukur, dan persaudaraan sesama muslim.</li>
+          </ul>
+        `
+      }
+    ];
+
+    function renderMateri() {
+      const tabsEl = document.getElementById('materiTabs');
+      tabsEl.innerHTML = '';
+
+      materiList.forEach((item, idx) => {
+        const isRead = appState.readMateri.includes(idx);
+        const btn = document.createElement('button');
+        btn.className = `materi-tab-btn ${isRead ? 'read' : ''} ${idx === appState.currentMateriIdx ? 'active' : ''}`;
+        btn.textContent = `${isRead ? '✔ ' : ''}${item.title}`;
+        btn.onclick = () => {
+          appState.currentMateriIdx = idx;
+          renderMateri();
+        };
+        tabsEl.appendChild(btn);
+      });
+
+      if (!appState.readMateri.includes(appState.currentMateriIdx)) {
+        appState.readMateri.push(appState.currentMateriIdx);
+        localStorage.setItem('fiqih_read_materi', JSON.stringify(appState.readMateri));
+      }
+
+      const current = materiList[appState.currentMateriIdx];
+      document.getElementById('materiViewer').innerHTML = `
+        <h3>${current.icon} ${current.title}</h3>
+        ${current.content}
+      `;
+
+      document.getElementById('materiProgressText').textContent = `${appState.readMateri.length}/${materiList.length}`;
+      document.getElementById('btnPrevMateri').disabled = appState.currentMateriIdx === 0;
+      document.getElementById('btnNextMateri').textContent =
+        appState.currentMateriIdx === materiList.length - 1 ? 'Lanjut ke Simulasi Hitung 🧮' : 'Topik Berikutnya ➡';
+      updateBadges();
+    }
+
+    function changeMateri(step) {
+      const nextIdx = appState.currentMateriIdx + step;
+      if (nextIdx >= 0 && nextIdx < materiList.length) {
+        appState.currentMateriIdx = nextIdx;
+        renderMateri();
+      } else if (nextIdx >= materiList.length) {
+        navigateTo('simulasi');
+      }
+    }
+
+    function formatRupiah(angka) {
+      return 'Rp ' + Math.round(angka).toLocaleString('id-ID');
+    }
+
+    function hitungZakat() {
+      const hargaEmas = parseFloat(document.getElementById('hargaEmas').value) || 0;
+      const barang = parseFloat(document.getElementById('nilaiBarang').value) || 0;
+      const tunai = parseFloat(document.getElementById('uangTunai').value) || 0;
+      const piutang = parseFloat(document.getElementById('piutang').value) || 0;
+      const utang = parseFloat(document.getElementById('utang').value) || 0;
+
+      const nisab = hargaEmas * 85;
+      document.getElementById('nilaiNisabPreview').textContent = formatRupiah(nisab);
+
+      const totalAset = barang + tunai + piutang;
+      const hartaBersih = Math.max(0, totalAset - utang);
+
+      document.getElementById('resTotalAset').textContent = formatRupiah(totalAset);
+      document.getElementById('resUtang').textContent = '- ' + formatRupiah(utang);
+      document.getElementById('resHartaBersih').textContent = formatRupiah(hartaBersih);
+      document.getElementById('resNisab').textContent = formatRupiah(nisab);
+
+      const statusBox = document.getElementById('statusWajibBox');
+      let zakat = 0;
+
+      if (totalAset === 0) {
+        statusBox.className = 'status-box neutral';
+        statusBox.textContent = 'Masukkan nominal harta perdagangan untuk mulai menghitung.';
+      } else if (hartaBersih >= nisab && nisab > 0) {
+        zakat = hartaBersih * 0.025;
+        statusBox.className = 'status-box wajib';
+        statusBox.innerHTML = '✅ <strong>SUDAH MENCAPAI NISAB!</strong><br>Jika sudah berjalan 1 tahun (haul), wajib mengeluarkan zakat 2,5%.';
+      } else {
+        statusBox.className = 'status-box tidak';
+        statusBox.innerHTML = 'ℹ️ <strong>BELUM MENCAPAI NISAB (85g Emas).</strong><br>Belum wajib zakat perdagangan, namun sangat dianjurkan bersedekah.';
+      }
+
+      document.getElementById('resZakatNominal').textContent = formatRupiah(zakat);
+    }
+
+    function isiContohKalkulator() {
+      document.getElementById('hargaEmas').value = 1500000;
+      document.getElementById('nilaiBarang').value = 95000000;
+      document.getElementById('uangTunai').value = 45000000;
+      document.getElementById('piutang').value = 15000000;
+      document.getElementById('utang').value = 15000000;
+      hitungZakat();
+    }
+
+    function resetKalkulator() {
+      document.getElementById('nilaiBarang').value = '';
+      document.getElementById('uangTunai').value = '';
+      document.getElementById('piutang').value = '';
+      document.getElementById('utang').value = '';
+      hitungZakat();
+    }
+
+    let tantanganTargetZakat = 0;
+
+    function buatTantanganHitung() {
+      const daftarKasus = [
+        {
+          teks: 'Toko Buku Al-Ilmu memiliki barang dagangan Rp 120.000.000, uang tunai Rp 30.000.000, dan utang jatuh tempo Rp 10.000.000 (Nisab Rp 127.500.000). Berapa rupiah zakat 2,5% yang wajib dibayar?',
+          jawaban: 3500000
+        },
+        {
+          teks: 'Bu Khadijah berjualan busana muslim selama 1 tahun. Nilai stok baju Rp 150.000.000, kas tunai Rp 50.000.000, tanpa utang (Nisab Rp 127.500.000). Hitunglah zakat 2,5%-nya!',
+          jawaban: 5000000
+        },
+        {
+          teks: 'Pak Umar memiliki toko bahan bangunan dengan harta bersih perdagangan sebesar Rp 160.000.000 selama 1 tahun penuh. Berapa zakat yang harus dikeluarkan?',
+          jawaban: 4000000
+        }
+      ];
+      const pilih = daftarKasus[Math.floor(Math.random() * daftarKasus.length)];
+      tantanganTargetZakat = pilih.jawaban;
+      document.getElementById('tantanganSoalText').textContent = pilih.teks;
+      document.getElementById('jawabanTantangan').value = '';
+      document.getElementById('feedbackTantangan').textContent = '';
+    }
+
+    function cekTantanganHitung() {
+      if (!tantanganTargetZakat) {
+        buatTantanganHitung();
+        return;
+      }
+      const input = parseFloat(document.getElementById('jawabanTantangan').value) || 0;
+      const fb = document.getElementById('feedbackTantangan');
+      if (input === tantanganTargetZakat) {
+        playSound('correct');
+        fb.style.color = '#15803d';
+        fb.textContent = `🎉 MasyaAllah, Benar Sekali! Zakatnya adalah ${formatRupiah(tantanganTargetZakat)}. Lencana Akuntan Syariah Cilik terbuka!`;
+        appState.tantanganSolved = true;
+        localStorage.setItem('fiqih_tantangan_solved', 'true');
+        tambahPoinGame(20);
+        updateBadges();
+      } else {
+        playSound('wrong');
+        fb.style.color = '#b91c1c';
+        fb.textContent = '❌ Kurang tepat. Ingat rumus: Harta Bersih × 2,5% (atau dikali 0,025). Coba hitung lagi ya!';
+      }
+    }
+
+    function tambahPoinGame(poin) {
+      appState.gameScore += poin;
+      localStorage.setItem('fiqih_game_score', appState.gameScore);
+      document.getElementById('totalGameScore').textContent = appState.gameScore;
+      updateBadges();
+    }
+
+    function switchGame(gameId, btnEl) {
+      document.querySelectorAll('.game-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`game-${gameId}`).classList.remove('hidden');
+      document.querySelectorAll('.game-tab').forEach(t => t.classList.remove('active'));
+      btnEl.classList.add('active');
+
+      if (gameId === 'tebak') loadTebakItem();
+      if (gameId === 'benarsalah') loadBSItem();
+      if (gameId === 'cocok') initMatchGame();
+    }
+
+    const misiData = [
+      {
+        title: 'Kasus 1: Toko Sembako Pak Ahmad',
+        story: 'Pak Ahmad berdagang sembako selama 1 tahun penuh. Harta bersih dagangannya Rp 140.000.000, sedangkan nisab emas saat ini Rp 127.500.000. Apakah Pak Ahmad wajib zakat?',
+        wajib: true,
+        alasan: 'Benar! Karena harta bersih Rp 140 juta sudah melebihi nisab (Rp 127,5 juta) dan usaha sudah berjalan 1 tahun (haul).'
+      },
+      {
+        title: 'Kasus 2: Kedai Jus Segar Mas Bilal',
+        story: 'Mas Bilal baru membuka kedai jus selama 4 bulan. Keuntungan bersihnya sudah Rp 150.000.000. Apakah Mas Bilal sudah wajib zakat perdagangan?',
+        wajib: false,
+        alasan: 'Tepat! Meskipun sudah mencapai nisab, usaha Mas Bilal baru 4 bulan (belum genap haul 1 tahun Hijriah).'
+      },
+      {
+        title: 'Kasus 3: Toko Alat Tulis Bu Aisyah',
+        story: 'Bu Aisyah berjualan alat tulis selama 1 tahun. Total aset dagangannya Rp 80.000.000, sedangkan nisab saat ini Rp 127.500.000. Apakah wajib zakat perdagangan?',
+        wajib: false,
+        alasan: 'Benar! Harta bersih Rp 80 juta belum mencapai nisab setara 85 gram emas.'
+      }
+    ];
+    let misiIdx = 0;
+
+    function jawabMisi(pilihan) {
+      const current = misiData[misiIdx];
+      const fb = document.getElementById('misiFeedback');
+      if (pilihan === current.wajib) {
+        playSound('correct');
+        fb.style.color = '#15803d';
+        fb.textContent = '🎉 ' + current.alasan;
+        tambahPoinGame(15);
+      } else {
+        playSound('wrong');
+        fb.style.color = '#b91c1c';
+        fb.textContent = '❌ Kurang tepat. Periksa syarat nisab (85g emas) dan haul (1 tahun) ya!';
+      }
+    }
+
+    function nextMisi() {
+      misiIdx = (misiIdx + 1) % misiData.length;
+      document.getElementById('misiTitle').textContent = misiData[misiIdx].title;
+      document.getElementById('misiStory').textContent = misiData[misiIdx].story;
+      document.getElementById('misiFeedback').textContent = '';
+    }
+
+    const tebakItems = [
+      { emoji: '👕', nama: 'Stok Baju Koko di Toko', ket: 'Dibeli untuk dijual kembali kepada pelanggan.', isDagang: true },
+      { emoji: '🗄️', nama: 'Rak Etalase Kaca Toko', ket: 'Dipakai untuk memajang barang, tidak dijual.', isDagang: false },
+      { emoji: '🍚', nama: 'Karung Beras di Agen Sembako', ket: 'Stok pangan yang diperjualbelikan setiap hari.', isDagang: true },
+      { emoji: '⚖️', nama: 'Timbangan Digital Kasir', ket: 'Alat bantu menimbang barang belanjaan.', isDagang: false },
+      { emoji: '📚', nama: 'Paket Buku Tulis di Koperasi', ket: 'Barang dagangan untuk siswa.', isDagang: true }
+    ];
+    let tebakIdx = 0;
+
+    function loadTebakItem() {
+      const item = tebakItems[tebakIdx];
+      document.getElementById('tebakEmoji').textContent = item.emoji;
+      document.getElementById('tebakNama').textContent = item.nama;
+      document.getElementById('tebakKet').textContent = item.ket;
+      document.getElementById('tebakFeedback').textContent = '';
+    }
+
+    function jawabTebak(pilihan) {
+      const item = tebakItems[tebakIdx];
+      const fb = document.getElementById('tebakFeedback');
+      if (pilihan === item.isDagang) {
+        playSound('correct');
+        fb.style.color = '#15803d';
+        fb.textContent = '🎉 Hebat! Jawabanmu tepat (+10 Poin). Lanjut ke benda berikutnya...';
+        tambahPoinGame(10);
+        setTimeout(() => {
+          tebakIdx = (tebakIdx + 1) % tebakItems.length;
+          loadTebakItem();
+        }, 1200);
+      } else {
+        playSound('wrong');
+        fb.style.color = '#b91c1c';
+        fb.textContent = '❌ Coba perhatikan lagi: apakah benda ini dijual untuk mencari laba atau hanya alat bantu toko?';
+      }
+    }
+
+    const bsItems = [
+      { text: 'Nisab zakat perdagangan setara dengan 85 gram emas murni.', ans: true },
+      { text: 'Besaran zakat perdagangan yang wajib dikeluarkan adalah 10%.', ans: false },
+      { text: 'Haul dalam zakat perdagangan berarti usaha telah berjalan genap 1 tahun Hijriah.', ans: true },
+      { text: 'Utang jangka pendek yang jatuh tempo menjadi faktor penambah harta zakat.', ans: false },
+      { text: 'Zakat perdagangan hanya wajib bagi pedagang yang beragama Islam.', ans: true }
+    ];
+    let bsIdx = 0;
+
+    function loadBSItem() {
+      document.getElementById('bsStatement').textContent = bsItems[bsIdx].text;
+      document.getElementById('bsFeedback').textContent = '';
+    }
+
+    function jawabBS(pilihan) {
+      const fb = document.getElementById('bsFeedback');
+      if (pilihan === bsItems[bsIdx].ans) {
+        playSound('correct');
+        fb.style.color = '#15803d';
+        fb.textContent = '🎉 Benar! Pemahaman Fiqihmu mantap (+10 Poin).';
+        tambahPoinGame(10);
+        setTimeout(() => {
+          bsIdx = (bsIdx + 1) % bsItems.length;
+          loadBSItem();
+        }, 1200);
+      } else {
+        playSound('wrong');
+        fb.style.color = '#b91c1c';
+        fb.textContent = '❌ Belum tepat, yuk baca lagi ketentuan zakat perdagangan!';
+      }
+    }
+
+    const matchPairs = [
+      { id: '1', term: 'Nisab', def: 'Batas minimal harta wajib zakat (85 gram emas)' },
+      { id: '2', term: 'Haul', def: 'Masa kepemilikan harta selama 1 tahun Hijriah' },
+      { id: '3', term: '2,5%', def: 'Kadar zakat perdagangan yang dikeluarkan' },
+      { id: '4', term: 'Tijarah', def: 'Istilah Fiqih untuk aktivitas perdagangan' }
+    ];
+    let selectedLeft = null;
+    let matchedCount = 0;
+
+    function initMatchGame() {
+      selectedLeft = null;
+      matchedCount = 0;
+      document.getElementById('matchFeedback').textContent = '';
+      const leftCol = document.getElementById('matchLeft');
+      const rightCol = document.getElementById('matchRight');
+      leftCol.innerHTML = '';
+      rightCol.innerHTML = '';
+
+      const shuffledDefs = [...matchPairs].sort(() => Math.random() - 0.5);
+
+      matchPairs.forEach(p => {
+        const btn = document.createElement('button');
+        btn.className = 'match-item';
+        btn.textContent = p.term;
+        btn.dataset.id = p.id;
+        btn.onclick = () => {
+          if (btn.classList.contains('matched')) return;
+          document.querySelectorAll('#matchLeft .match-item').forEach(b => b.classList.remove('selected'));
+          btn.classList.add('selected');
+          selectedLeft = p.id;
+        };
+        leftCol.appendChild(btn);
+      });
+
+      shuffledDefs.forEach(p => {
+        const btn = document.createElement('button');
+        btn.className = 'match-item';
+        btn.textContent = p.def;
+        btn.dataset.id = p.id;
+        btn.onclick = () => {
+          if (!selectedLeft || btn.classList.contains('matched')) return;
+          const fb = document.getElementById('matchFeedback');
+          if (selectedLeft === p.id) {
+            playSound('correct');
+            btn.classList.add('matched');
+            const leftBtn = document.querySelector(`#matchLeft .match-item[data-id="${p.id}"]`);
+            if (leftBtn) {
+              leftBtn.classList.remove('selected');
+              leftBtn.classList.add('matched');
+            }
+            selectedLeft = null;
+            matchedCount++;
+            tambahPoinGame(10);
+            fb.style.color = '#15803d';
+            fb.textContent = matchedCount === matchPairs.length
+              ? '🏆 Luar Biasa! Semua istilah berhasil dicocokkan dengan sempurna!'
+              : '✅ Pasangan cocok! (+10 Poin)';
+          } else {
+            playSound('wrong');
+            fb.style.color = '#b91c1c';
+            fb.textContent = '❌ Pasangan belum cocok, coba pilih pengertian lainnya!';
+          }
+        };
+        rightCol.appendChild(btn);
+      });
+    }
+
+    const quizQuestions = [
+      {
+        q: '1. Zakat yang wajib dikeluarkan dari harta benda yang diperjualbelikan dengan tujuan mencari keuntungan disebut zakat...',
+        options: ['A. Zakat Fitrah', 'B. Zakat Perdagangan (Tijarah)', 'C. Zakat Rikaz', 'D. Zakat Pertanian'],
+        correct: 1,
+        explain: 'Zakat Perdagangan (Tijarah) adalah zakat yang dikenakan atas harta yang diniatkan untuk diperjualbelikan guna memperoleh laba.'
+      },
+      {
+        q: '2. Hukum mengeluarkan zakat perdagangan bagi pedagang muslim yang telah memenuhi syarat nisab dan haul adalah...',
+        options: ['A. Sunnah Muakkad', 'B. Mubah', 'C. Wajib (Fardhu \'Ain)', 'D. Makruh'],
+        correct: 2,
+        explain: 'Mengeluarkan zakat perdagangan hukumnya wajib bagi setiap muslim yang memiliki usaha dagang dan memenuhi syarat wajib zakat.'
+      },
+      {
+        q: '3. Batas minimal harta (nisab) dalam zakat perdagangan disetarakan dengan nilai...',
+        options: ['A. 85 gram emas murni', 'B. 50 gram emas murni', 'C. 100 gram perak', 'D. 5 ekor unta'],
+        correct: 0,
+        explain: 'Nisab zakat perdagangan mengikuti nisab zakat emas, yaitu setara dengan 85 gram emas murni.'
+      },
+      {
+        q: '4. Yang dimaksud dengan syarat "Haul" dalam zakat perdagangan adalah...',
+        options: ['A. Barang dagangan harus berupa makanan', 'B. Usaha perdagangan telah berjalan genap 1 tahun Hijriah', 'C. Toko memiliki minimal 5 karyawan', 'D. Pedagang sudah menunaikan ibadah haji'],
+        correct: 1,
+        explain: 'Haul adalah masa kepemilikan harta perdagangan selama 1 tahun penuh (354 hari Hijriah).'
+      },
+      {
+        q: '5. Berapa persen kadar zakat perdagangan yang wajib dikeluarkan apabila telah mencapai nisab dan haul?',
+        options: ['A. 1%', 'B. 2,5%', 'C. 5%', 'D. 10%'],
+        correct: 1,
+        explain: 'Besaran zakat perdagangan adalah 2,5% (atau 1/40) dari total harta bersih perdagangan.'
+      },
+      {
+        q: '6. Manakah di antara benda berikut yang TIDAK ikut dihitung sebagai harta zakat perdagangan?',
+        options: ['A. Stok beras yang dijual di toko', 'B. Uang tunai hasil penjualan', 'C. Rak etalase dan meja kasir toko', 'D. Piutang dagang yang dapat ditagih'],
+        correct: 2,
+        explain: 'Rak etalase, meja kasir, dan timbangan adalah inventaris/alat penunjang usaha yang tidak diperjualbelikan, sehingga tidak dihitung zakatnya.'
+      },
+      {
+        q: '7. Rumus yang tepat untuk menghitung harta bersih zakat perdagangan adalah...',
+        options: [
+          'A. Barang dagangan + utang jatuh tempo',
+          'B. (Barang dagangan + uang tunai + piutang lancar) − utang jatuh tempo',
+          'C. Uang tunai − harga bangunan toko',
+          'D. Laba kotor × 10%'
+        ],
+        correct: 1,
+        explain: 'Harta bersih dihitung dari total aset lancar perdagangan (barang dagangan, uang kas, piutang lancar) dikurangi utang jangka pendek yang jatuh tempo.'
+      },
+      {
+        q: '8. Pak Hasan memiliki toko pakaian selama 1 tahun. Nilai barang dagangan Rp 110.000.000, uang kas Rp 50.000.000, tanpa utang. Jika nisab Rp 127.500.000, berapa zakat perdagangan yang harus dibayar Pak Hasan?',
+        options: ['A. Rp 2.500.000', 'B. Rp 3.000.000', 'C. Rp 4.000.000', 'D. Rp 4.500.000'],
+        correct: 2,
+        explain: 'Harta bersih = Rp 110.000.000 + Rp 50.000.000 = Rp 160.000.000 (sudah mencapai nisab). Zakat = 2,5% × Rp 160.000.000 = Rp 4.000.000.'
+      },
+      {
+        q: '9. Bu Aminah baru membuka toko kue selama 5 bulan dengan modal bersih Rp 150.000.000. Apakah Bu Aminah sudah wajib mengeluarkan zakat perdagangan?',
+        options: [
+          'A. Sudah wajib karena sudah mencapai nisab',
+          'B. Belum wajib karena belum mencapai haul 1 tahun',
+          'C. Sudah wajib karena usahanya sangat laris',
+          'D. Wajib membayar setengahnya'
+        ],
+        correct: 1,
+        explain: 'Meskipun sudah mencapai nisab, usaha Bu Aminah baru berjalan 5 bulan sehingga belum memenuhi syarat haul 1 tahun.'
+      },
+      {
+        q: '10. Salah satu hikmah utama menunaikan zakat perdagangan bagi seorang muslim adalah...',
+        options: [
+          'A. Mengurangi keuntungan pedagang',
+          'B. Membuat pedagang menjadi sombong',
+          'C. Membersihkan harta dan membantu fakir miskin',
+          'D. Menghindari kewajiban shalat'
+        ],
+        correct: 2,
+        explain: 'Zakat menyucikan harta dan jiwa dari sifat kikir serta membantu kesejahteraan para mustahik (fakir miskin).'
+      }
+    ];
+
+    let currentQuizIdx = 0;
+    let quizCorrect = 0;
+    let quizAnswered = false;
+
+    function beginQuiz() {
+      const nameInput = document.getElementById('quizStudentName').value.trim();
+      const classInput = document.getElementById('quizStudentClass').value.trim() || 'V (Lima)';
+      if (!nameInput) {
+        alert('Silakan tulis nama lengkapmu sebelum memulai kuis ya!');
+        return;
+      }
+      appState.studentName = nameInput;
+      appState.studentClass = classInput;
+      localStorage.setItem('fiqih_student_name', nameInput);
+      localStorage.setItem('fiqih_student_class', classInput);
+      updateStudentUI();
+
+      currentQuizIdx = 0;
+      quizCorrect = 0;
+      document.getElementById('quizStartBox').classList.add('hidden');
+      document.getElementById('quizPlayBox').classList.remove('hidden');
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      quizAnswered = false;
+      const qObj = quizQuestions[currentQuizIdx];
+      document.getElementById('quizCounterBadge').textContent = `Soal ${currentQuizIdx + 1} dari ${quizQuestions.length}`;
+      document.getElementById('quizProgressFill').style.width = `${((currentQuizIdx + 1) / quizQuestions.length) * 100}%`;
+      document.getElementById('questionText').textContent = qObj.q;
+
+      const optList = document.getElementById('optionsList');
+      optList.innerHTML = '';
+
+      qObj.options.forEach((optText, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        btn.textContent = optText;
+        btn.onclick = () => selectQuizAnswer(idx, btn);
+        optList.appendChild(btn);
+      });
+
+      document.getElementById('explanationBox').classList.add('hidden');
+      document.getElementById('btnNextQuestion').textContent =
+        currentQuizIdx === quizQuestions.length - 1 ? 'Lihat Nilai Akhir 🏆' : 'Soal Berikutnya ➡';
+    }
+
+    function selectQuizAnswer(selectedIdx, clickedBtn) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+
+      const qObj = quizQuestions[currentQuizIdx];
+      const allBtns = document.querySelectorAll('.option-btn');
+      allBtns.forEach((b, i) => {
+        b.disabled = true;
+        if (i === qObj.correct) b.classList.add('correct');
+      });
+
+      const statusTitle = document.getElementById('answerStatusTitle');
+      if (selectedIdx === qObj.correct) {
+        quizCorrect++;
+        playSound('correct');
+        statusTitle.textContent = '✅ MasyaAllah, Jawabanmu Benar!';
+        statusTitle.style.color = '#15803d';
+      } else {
+        clickedBtn.classList.add('wrong');
+        playSound('wrong');
+        statusTitle.textContent = '❌ Jawaban Belum Tepat';
+        statusTitle.style.color = '#b91c1c';
+      }
+
+      document.getElementById('explanationText').textContent = qObj.explain;
+      document.getElementById('explanationBox').classList.remove('hidden');
+    }
+
+    function nextQuestion() {
+      if (currentQuizIdx < quizQuestions.length - 1) {
+        currentQuizIdx++;
+        renderQuizQuestion();
+      } else {
+        finishQuiz();
+      }
+    }
+
+    function getPredikat(nilai) {
+      if (nilai >= 90) return 'Sangat Baik (Mumtaz)';
+      if (nilai >= 80) return 'Baik (Jayyid Jiddan)';
+      if (nilai >= 70) return 'Cukup (Jayyid)';
+      return 'Perlu Bimbingan';
+    }
+
+    function getMotivasiIslami(nilai) {
+      if (nilai >= 80) {
+        return 'MasyaAllah, Barakallahu fiik! Pemahamanmu tentang Zakat Perdagangan sangat luar biasa. Semoga kelak menjadi pengusaha muslim yang sukses, jujur, dan dermawan!';
+      }
+      return 'Tetap semangat belajar ya, Sahabat Fiqih! "Barangsiapa menempuh jalan untuk mencari ilmu, Allah akan mudahkan baginya jalan menuju surga." (HR. Muslim). Yuk baca kembali materinya!';
+    }
+
+    function finishQuiz() {
+      const total = quizQuestions.length;
+      const wrong = total - quizCorrect;
+      const nilai = Math.round((quizCorrect / total) * 100);
+      const predikat = getPredikat(nilai);
+      const tanggal = new Date().toLocaleDateString('id-ID', {
+        day: '2-digit', month: '2-digit', year: 'numeric'
+      });
+
+      const resultRecord = {
+        tanggal,
+        nama: appState.studentName || 'Peserta Didik',
+        kelas: appState.studentClass || 'V (Lima)',
+        benar: quizCorrect,
+        salah: wrong,
+        nilai,
+        predikat
+      };
+
+      appState.lastQuizResult = resultRecord;
+      appState.rekapList.push(resultRecord);
+      localStorage.setItem('fiqih_last_quiz', JSON.stringify(resultRecord));
+      localStorage.setItem('fiqih_rekap_list', JSON.stringify(appState.rekapList));
+
+      document.getElementById('quizPlayBox').classList.add('hidden');
+      document.getElementById('quizStartBox').classList.remove('hidden');
+
+      navigateTo('hasil');
+      kirimKeGoogleWorkspace(resultRecord);
+    }
+
+    function renderHasilBelajar() {
+      document.getElementById('resStudentName').textContent = appState.studentName || 'Peserta Didik';
+      document.getElementById('resStudentClass').textContent = appState.studentClass || 'V (Lima)';
+
+      if (appState.lastQuizResult) {
+        const r = appState.lastQuizResult;
+        document.getElementById('resFinalScore').textContent = r.nilai;
+        document.getElementById('resCorrectCount').textContent = r.benar;
+        document.getElementById('resWrongCount').textContent = r.salah;
+        document.getElementById('resPredicate').textContent = r.predikat;
+        document.getElementById('resMotivation').textContent = getMotivasiIslami(r.nilai);
+      }
+
+      updateBadges();
+      renderRekapTable();
+    }
+
+    function updateBadges() {
+      const bPembaca = document.getElementById('badge-pembaca');
+      const bPenghitung = document.getElementById('badge-penghitung');
+      const bGamer = document.getElementById('badge-gamer');
+      const bJuara = document.getElementById('badge-juara');
+
+      if (bPembaca && appState.readMateri.length >= materiList.length) {
+        bPembaca.classList.remove('locked');
+      }
+      if (bPenghitung && appState.tantanganSolved) {
+        bPenghitung.classList.remove('locked');
+      }
+      if (bGamer && appState.gameScore >= 50) {
+        bGamer.classList.remove('locked');
+      }
+      if (bJuara && appState.lastQuizResult && appState.lastQuizResult.nilai >= 80) {
+        bJuara.classList.remove('locked');
+      }
+    }
+
+    function renderRekapTable() {
+      const tbody = document.getElementById('rekapTableBody');
+      if (!appState.rekapList.length) {
+        tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;">Belum ada data nilai tersimpan.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = appState.rekapList.map((row, idx) => `
+        <tr>
+          <td>${idx + 1}</td>
+          <td>${row.tanggal}</td>
+          <td>${row.nama}</td>
+          <td>${row.kelas}</td>
+          <td>${row.benar}</td>
+          <td>${row.salah}</td>
+          <td><strong>${row.nilai}</strong></td>
+          <td>${row.predikat}</td>
+        </tr>
+      `).join('');
+    }
+
+    function exportToExcelCSV() {
+      if (!appState.rekapList.length) {
+        alert('Belum ada data hasil belajar untuk diunduh.');
+        return;
+      }
+      let csv = 'Nomor,Tanggal,Nama Peserta Didik,Kelas,Jumlah Jawaban Benar,Jumlah Jawaban Salah,Nilai,Predikat\n';
+      appState.rekapList.forEach((r, i) => {
+        csv += `${i + 1},"${r.tanggal}","${r.nama}","${r.kelas}",${r.benar},${r.salah},${r.nilai},"${r.predikat}"\n`;
+      });
+
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'Rekap_Nilai_Zakat_Perdagangan_Kelas_V.csv';
+      link.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function openAppsScriptModal() {
+      document.getElementById('gasUrlInput').value = GAS_WEB_APP_URL;
+      document.getElementById('appsScriptModal').classList.remove('hidden');
+    }
+
+    function closeAppsScriptModal() {
+      document.getElementById('appsScriptModal').classList.add('hidden');
+    }
+
+    function saveGasUrl() {
+      const url = document.getElementById('gasUrlInput').value.trim();
+      GAS_WEB_APP_URL = url;
+      localStorage.setItem('fiqih_gas_url', url);
+      closeAppsScriptModal();
+      alert('URL Google Apps Script berhasil disimpan!');
+    }
+
+    async function kirimKeGoogleWorkspace(data) {
+      const statusEl = document.getElementById('syncStatusText');
+      if (!GAS_WEB_APP_URL) {
+        statusEl.textContent = 'Tersimpan di perangkat (URL Google Apps Script belum diatur guru).';
+        return;
+      }
+
+      statusEl.textContent = 'Mengirim data ke Google Sheets & Google Docs...';
+      try {
+        await fetch(GAS_WEB_APP_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+        statusEl.textContent = '✅ Data berhasil dikirim otomatis ke Google Sheets & Laporan Google Docs!';
+      } catch (err) {
+        statusEl.textContent = '⚠️ Gagal terhubung ke server Google, data tetap aman tersimpan di browser.';
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      updateStudentUI();
+      hitungZakat();
+      buatTantanganHitung();
+    });
+  </script>
+</body>
+</html>
